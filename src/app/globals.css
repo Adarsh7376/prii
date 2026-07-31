@@ -1,26 +1,144 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030008;
+  --foreground: #fff0f3;
+  --primary-pink: #ff7597;
+  --primary-purple: #9b5de5;
+  --rose-gold: #b76e79;
+  --gold: #f39c12;
+  
+  --font-sans: var(--font-outfit), system-ui, sans-serif;
+  --font-serif: var(--font-cinzel), Georgia, serif;
+  --font-cursive: var(--font-sacramento), cursive;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-primary-pink: var(--primary-pink);
+  --color-primary-purple: var(--primary-purple);
+  --color-rose-gold: var(--rose-gold);
+  --color-gold: var(--gold);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-cursive: var(--font-cursive);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Custom luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(3, 0, 8, 0.95);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-pink), var(--primary-purple));
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff8fa9, #ab7cf5);
+}
+
+/* Glassmorphism Styles */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-pink {
+  background: rgba(255, 117, 151, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 117, 151, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(255, 117, 151, 0.1);
+}
+
+.glass-dark {
+  background: rgba(10, 5, 20, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Soft glow text and elements */
+.glow-pink {
+  text-shadow: 0 0 10px rgba(255, 117, 151, 0.6), 0 0 20px rgba(255, 117, 151, 0.3);
+}
+
+.glow-purple {
+  text-shadow: 0 0 10px rgba(155, 93, 229, 0.6), 0 0 20px rgba(155, 93, 229, 0.3);
+}
+
+.glow-gold {
+  text-shadow: 0 0 8px rgba(243, 156, 18, 0.5), 0 0 15px rgba(243, 156, 18, 0.3);
+}
+
+.glow-box-pink {
+  box-shadow: 0 0 20px rgba(255, 117, 151, 0.4), inset 0 0 10px rgba(255, 117, 151, 0.2);
+}
+
+.glow-box-purple {
+  box-shadow: 0 0 20px rgba(155, 93, 229, 0.4), inset 0 0 10px rgba(155, 93, 229, 0.2);
+}
+
+/* Beating heartbeat pulse */
+@keyframes heart-pulse {
+  0% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+.beating-heart {
+  animation: heart-pulse 1.4s infinite cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Custom cursor radial highlight */
+.cursor-glow {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255, 117, 151, 0.08) 0%, rgba(155, 93, 229, 0.03) 50%, rgba(0,0,0,0) 70%);
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+}
+
+/* Web Audio ambient visualizations styling */
+.audio-bar {
+  transition: height 0.05s ease-out;
+}
+
+/* 3D tilt polaroid */
+.polaroid {
+  background: #fffdfa;
+  padding: 12px 12px 24px 12px;
+  border-radius: 4px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4), 0 3px 10px rgba(0,0,0,0.2);
+  border: 1px solid rgba(0,0,0,0.05);
+  color: #2b2b2b;
+}
+
+/* Envelope writing animations */
+@keyframes write-ink {
+  from { width: 0; }
+  to { width: 100%; }
 }
